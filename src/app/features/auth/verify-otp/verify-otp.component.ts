@@ -1,0 +1,58 @@
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../core/services/auth.service';
+
+@Component({
+  selector: 'app-verify-otp',
+  standalone: true,
+  imports: [FormsModule, CommonModule],
+  templateUrl: './verify-otp.component.html',
+  styleUrls: ['./verify-otp.component.css']
+})
+export class VerifyOtpComponent {
+  otp = '';
+  errorMessage = '';
+  loading = false;
+
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {
+    if (!this.authService.getEmail()) {
+      this.router.navigate(['/login']);
+    }
+  }
+
+  onVerify(): void {
+    this.loading = true;
+    this.errorMessage = '';
+
+    const email = this.authService.getEmail();
+
+    if (!email) {
+      this.router.navigate(['/login']);
+      return;
+    }
+
+    this.authService.verifyOtp(email, this.otp).subscribe({
+      next: (response) => {
+        console.log('OTP response:', response);
+
+        this.authService.setTokens(
+          response.accessToken,
+          response.refreshToken
+        );
+
+        this.loading = false;
+        this.router.navigate(['/dashboard']);
+      },
+
+      error: () => {
+        this.loading = false;
+        this.errorMessage = 'Code OTP invalide ou expiré';
+      }
+    });
+  }
+}
