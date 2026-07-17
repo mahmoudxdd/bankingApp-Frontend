@@ -1,120 +1,135 @@
 <div class="dashboard-container">
 
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div class="logo">
       <h2>AMEN BANK</h2>
-      <p>Digital Banking</p>
+      <p>Espace Digital Banking</p>
     </div>
 
     <nav class="menu">
-      <a class="active">
-        <span>🏠</span>
-        Dashboard
-      </a>
-
-      <a>
-        <span>💸</span>
-        Virements
-      </a>
-
-      <a>
-        <span>📄</span>
-        Transactions
-      </a>
-
-      <a>
-        <span>💳</span>
-        Cartes
-      </a>
-
-      <a>
-        <span>⚙️</span>
-        Paramètres
-      </a>
+      <a class="active"><span>🏠</span> Tableau de bord</a>
+      <a><span>💸</span> Virements</a>
+      <a><span>📄</span> Transactions</a>
+      <a><span>💳</span> Cartes bancaires</a>
+      <a><span>⚙️</span> Paramètres</a>
     </nav>
 
-    <button class="logout-btn">
-      🚪 Déconnexion
+    <button class="logout-btn" type="button" (click)="logout()">
+       Déconnexion
     </button>
   </aside>
 
-  <!-- Main Content -->
   <main class="content">
 
     <header class="top-bar">
-      <div>
-        <h1>Bienvenue 👋</h1>
-        <p>Gérez vos comptes en toute sécurité.</p>
+      <div class="welcome-text">
+        <span class="eyebrow">Espace client</span>
+        <h1>Bienvenue, {{ user?.firstname }} 👋</h1>
+        <p>Consultez vos comptes et suivez vos opérations en toute sécurité.</p>
       </div>
 
-      <div class="profile">
-        <div class="avatar">
-          M
-        </div>
+      <div class="avatar">
+  {{ getInitial() }}
       </div>
     </header>
 
-    <!-- Cards -->
-    <section class="cards">
+    <div *ngIf="loading" class="loading">
+      Chargement de vos comptes...
+    </div>
+
+    <div *ngIf="error" class="error-message">
+      {{ error }}
+    </div>
+
+    <section class="cards" *ngIf="!loading && !error">
 
       <div class="card balance-card">
-        <h3>Solde disponible</h3>
-
-        <p class="amount">
-          14 250.750 TND
-        </p>
-
-        <span>Compte courant</span>
+        <span class="card-label">Solde total</span>
+        <p class="amount">{{ totalBalance | number:'1.3-3' }} TND</p>
+        <small>{{ accounts.length }} compte(s) actif(s)</small>
       </div>
 
       <div class="card">
-        <h3>Dernière connexion</h3>
-
-        <p>02/07/2026</p>
-        <span>Connexion sécurisée</span>
+        <span class="card-label">Dernière connexion</span>
+        <p>{{ today | date:'dd/MM/yyyy' }}</p>
+        <small>Connexion sécurisée</small>
       </div>
 
       <div class="card">
-        <h3>Notifications</h3>
-
-        <p>3 nouvelles notifications</p>
-        <span>Voir les détails</span>
+        <span class="card-label">Sécurité du compte</span>
+        <p>Activé</p>
+        <small>2FA et alertes par email</small>
       </div>
 
     </section>
 
-    <!-- Quick Actions -->
-    <section class="actions">
-
-      <h2>Actions rapides</h2>
-
-      <div class="action-grid">
-
-        <div class="action-card">
-          💸
-          <h3>Virement</h3>
+    <section class="accounts-section" *ngIf="!loading && accounts.length > 0">
+      <div class="section-header">
+        <div>
+          <h2>Mes comptes</h2>
+          <p>Liste de vos comptes bancaires disponibles.</p>
         </div>
-
-        <div class="action-card">
-          📄
-          <h3>Transactions</h3>
-        </div>
-
-        <div class="action-card">
-          💳
-          <h3>Mes Cartes</h3>
-        </div>
-
-        <div class="action-card">
-          ⚙️
-          <h3>Paramètres</h3>
-        </div>
-
       </div>
 
+      <div class="accounts-grid">
+        <div class="account-card" *ngFor="let account of accounts">
+          <div class="account-header">
+            <div>
+              <span class="account-icon">{{ getAccountIcon(account.type) }}</span>
+              <span class="account-type">{{ account.type }}</span>
+            </div>
+          </div>
+
+          <p class="account-number">
+            N° {{ account.accountNumber }}
+          </p>
+
+          <p class="account-balance">
+            {{ account.balance | number:'1.3-3' }} TND
+          </p>
+
+          <button class="btn-details" type="button">
+            Voir les transactions
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="!loading && accounts.length === 0" class="empty-state">
+      <p>Aucun compte bancaire trouvé.</p>
+      <span>Vos comptes apparaîtront ici après leur activation.</span>
+    </section>
+
+    <section class="actions">
+      <div class="section-header">
+        <div>
+          <h2>Actions rapides</h2>
+          <p>Accédez rapidement aux services les plus utilisés.</p>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <div class="action-card">
+          <span>💸</span>
+          <h3>Effectuer un virement</h3>
+        </div>
+
+        <div class="action-card">
+          <span>📄</span>
+          <h3>Voir les transactions</h3>
+        </div>
+
+        <div class="action-card">
+          <span>💳</span>
+          <h3>Gérer mes cartes</h3>
+        </div>
+
+        <div class="action-card">
+          <span>⚙️</span>
+          <h3>Paramètres du compte</h3>
+        </div>
+      </div>
     </section>
 
   </main>
-
 </div>

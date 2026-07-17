@@ -12,6 +12,7 @@ import { AuthService } from '../../../core/services/auth.service';
   styleUrls: ['./verify-otp.component.css']
 })
 export class VerifyOtpComponent {
+
   otp = '';
   errorMessage = '';
   loading = false;
@@ -32,6 +33,7 @@ export class VerifyOtpComponent {
     const email = this.authService.getEmail();
 
     if (!email) {
+      this.loading = false;
       this.router.navigate(['/login']);
       return;
     }
@@ -45,11 +47,29 @@ export class VerifyOtpComponent {
           response.refreshToken
         );
 
-        this.loading = false;
-        this.router.navigate(['/dashboard']);
+        this.authService.getCurrentUser().subscribe({
+          next: (user) => {
+            console.log('Current user:', user);
+
+            this.authService.setUser(user);
+
+            this.loading = false;
+            this.router.navigate(['/dashboard']);
+          },
+
+          error: (error) => {
+            console.error('User retrieval error:', error);
+
+            this.loading = false;
+            this.errorMessage =
+              'Impossible de récupérer les informations utilisateur.';
+          }
+        });
       },
 
-      error: () => {
+      error: (error) => {
+        console.error('OTP verification error:', error);
+
         this.loading = false;
         this.errorMessage = 'Code OTP invalide ou expiré';
       }
