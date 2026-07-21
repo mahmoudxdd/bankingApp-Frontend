@@ -38,22 +38,51 @@ export class DashboardComponent implements OnInit {
     this.loadAccounts();
   }
 
-  loadAccounts(): void {
-    this.accountService.getMyAccounts().subscribe({
-      next: (accounts) => {
-        this.accounts = accounts;
-        this.totalBalance = accounts.reduce(
-          (sum, acc) => sum + acc.balance,
-          0
-        );
+ loadAccounts(): void {
+  this.loading = true;
+  this.error = '';
+
+  this.accountService.getMyAccounts().subscribe({
+    next: (response) => {
+      console.log('Accounts response:', response);
+      console.log('Is array:', Array.isArray(response));
+
+      if (!Array.isArray(response)) {
+        this.accounts = [];
+        this.totalBalance = 0;
+        this.error = 'Format de réponse des comptes invalide';
         this.loading = false;
-      },
-      error: () => {
-        this.error = 'Erreur lors du chargement des comptes';
-        this.loading = false;
+        return;
       }
-    });
-  }
+
+      this.accounts = response;
+
+      this.totalBalance = this.accounts.reduce(
+        (sum, account) => {
+          const balance = Number(account.balance);
+
+          return sum + (Number.isNaN(balance) ? 0 : balance);
+        },
+        0
+      );
+
+      this.loading = false;
+    },
+
+    error: (err) => {
+  console.error('Accounts loading error:', err);
+  console.error('Status:', err.status);
+  console.error('Message:', err.message);
+  console.error('Error body:', err.error);
+  console.error('Error text:', err.error?.text);
+
+  this.accounts = [];
+  this.totalBalance = 0;
+  this.error = 'Erreur lors du chargement des comptes';
+  this.loading = false;
+}
+  });
+}
 
   getInitial(): string {
     return this.user?.firstname
@@ -86,4 +115,7 @@ export class DashboardComponent implements OnInit {
       }
     });
   }
+  viewTransactions(accountId: number): void {
+  this.router.navigate(['/transactions', accountId]);
+}
 }

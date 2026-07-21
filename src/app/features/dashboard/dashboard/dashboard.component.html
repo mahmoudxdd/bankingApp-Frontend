@@ -88,17 +88,20 @@
             {{ account.balance | number:'1.3-3' }} TND
           </p>
 
-          <button class="btn-details" type="button">
-            Voir les transactions
-          </button>
+          <button class="btn-details" type="button" (click)="viewTransactions(account.idAccount)">
+  Voir les transactions
+</button>
         </div>
       </div>
     </section>
 
-    <section *ngIf="!loading && accounts.length === 0" class="empty-state">
-      <p>Aucun compte bancaire trouvé.</p>
-      <span>Vos comptes apparaîtront ici après leur activation.</span>
-    </section>
+    <section
+  *ngIf="!loading && !error && accounts.length === 0"
+  class="empty-state"
+>
+  <p>Aucun compte bancaire trouvé.</p>
+  <span>Vos comptes apparaîtront ici après leur activation.</span>
+</section>
 
     <section class="actions">
       <div class="section-header">
