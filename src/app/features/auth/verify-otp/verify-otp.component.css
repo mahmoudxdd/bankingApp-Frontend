@@ -1,146 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #202b27;
+}
+
 .auth-container {
   min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  background: #f5f8f7;
+}
+
+.auth-container::before {
+  content: "AMEN BANK";
+
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #169d35 0%, #0d2137 100%);
+  align-items: flex-end;
+
+  padding: 48px;
+
+  background: #007f5f;
+
+  color: white;
+
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
 }
 
 .auth-card {
-  background: white;
-  border-radius: 12px;
-  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
   width: 100%;
-  max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 460px;
+
+  margin: auto;
+
+  padding: 50px 42px;
 }
 
 .auth-header {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-.otp-icon {
-  width: 80px;
-  height: 80px;
-  background: rgba(22, 157, 53, 0.1);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
-  font-size: 2rem;
+  margin-bottom: 30px;
 }
 
 .auth-header h1 {
-  color: rgb(6, 43, 16);
-  font-size: 1.8rem;
+  margin: 0 0 8px;
+
+  color: #00785a;
+
+  font-size: 28px;
   font-weight: 700;
-  margin-bottom: 8px;
 }
 
 .auth-header p {
-  color: #374151;
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-}
+  margin: 0;
 
-.subtitle {
-  display: block;
-  color: #6b7280;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  color: #6f7b77;
+
+  font-size: 14px;
 }
 
 .auth-body {
-  margin-top: 30px;
-}
-
-.error-message {
-  background: #fee2e2;
-  color: #dc2626;
-  padding: 12px 14px;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  margin-bottom: 20px;
-  text-align: center;
+  width: 100%;
 }
 
 .form-group {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .form-group label {
   display: block;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #374151;
+
   margin-bottom: 8px;
+
+  color: #35443f;
+
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .form-control {
   width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 1rem;
+
+  padding: 12px 13px;
+
+  border: 1px solid #ccd9d5;
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #24312d;
+
+  font-size: 14px;
+
   outline: none;
-  transition: all 0.2s;
-  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .form-control:focus {
-  border-color: #169d35;
-  box-shadow: 0 0 0 3px rgba(22, 157, 53, 0.15);
+  border-color: #008765;
+
+  box-shadow: 0 0 0 3px rgba(0, 135, 101, 0.08);
 }
+
+/* OTP */
 
 .otp-input {
   text-align: center;
-  letter-spacing: 12px;
-  font-size: 2rem;
-  font-weight: 700;
+
+  font-size: 24px;
+  font-weight: 600;
+
+  letter-spacing: 10px;
+
+  padding-left: 22px;
 }
 
-.otp-help {
-  margin-top: 10px;
-  color: #6b7280;
-  font-size: 0.85rem;
-  text-align: center;
+.otp-input::placeholder {
+  color: #b0b8b5;
+  letter-spacing: 8px;
 }
+
+/* Button */
 
 .btn-primary {
   width: 100%;
-  padding: 12px;
-  background: rgb(23, 149, 59);
-  color: white;
+
+  margin-top: 4px;
+
+  padding: 12px 16px;
+
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
+  border-radius: 6px;
+
+  background: #007f5f;
+  color: white;
+
+  font-size: 14px;
   font-weight: 600;
+
   cursor: pointer;
-  transition: background 0.2s;
+
+  transition: background 0.2s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #0d2137;
+  background: #006c51;
 }
 
 .btn-primary:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
+/* Links */
+
 .auth-link {
+  margin: 20px 0 0;
+
   text-align: center;
-  margin-top: 24px;
-  font-size: 0.875rem;
-  color: #6b7280;
+
+  color: #6f7c78;
+
+  font-size: 13px;
+}
+
+.auth-link + .auth-link {
+  margin-top: 10px;
 }
 
 .auth-link a {
-  color: #1a3a5c;
+  color: #007f5f;
+
   font-weight: 600;
+
   text-decoration: none;
 }
 
@@ -148,19 +193,40 @@
   text-decoration: underline;
 }
 
-.resend-link {
-  margin-top: 20px;
-  text-align: center;
-  color: #6b7280;
-  font-size: 0.875rem;
+.back-link {
+  margin-top: 12px;
 }
 
-.resend-link a {
-  color: rgb(23, 149, 59);
-  font-weight: 600;
-  text-decoration: none;
+/* Error */
+
+.error-message {
+  margin-bottom: 18px;
+
+  padding: 11px 13px;
+
+  background: #fff2f2;
+
+  border: 1px solid #efcccc;
+  border-radius: 6px;
+
+  color: #a94444;
+
+  font-size: 13px;
 }
 
-.resend-link a:hover {
-  text-decoration: underline;
+/* Responsive */
+
+@media (max-width: 850px) {
+
+  .auth-container {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-container::before {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 40px 24px;
+  }
 }

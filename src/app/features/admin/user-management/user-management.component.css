@@ -1,0 +1,355 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+
+  padding: 38px 45px;
+
+  background: #f3f7f5;
+
+  color: #202d29;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 18px 0 6px;
+
+  font-size: 27px;
+  font-weight: 650;
+
+  color: #182622;
+}
+
+.page-header p {
+  margin: 0;
+
+  color: #73807c;
+
+  font-size: 14px;
+}
+
+.back-button {
+  padding: 9px 13px;
+
+  border: 1px solid #bdd8cf;
+  border-radius: 6px;
+
+  background: white;
+
+  color: #00785a;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.back-button:hover {
+  background: #eaf5f1;
+  border-color: #91c1b2;
+}
+
+/* =========================
+   USERS PANEL
+========================= */
+
+.users-panel {
+  background: white;
+
+  border: 1px solid #dce8e4;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 15px rgba(18, 57, 45, 0.05);
+
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 20px 22px;
+
+  border-bottom: 1px solid #e3ece9;
+}
+
+.panel-header h2 {
+  margin: 0 0 5px;
+
+  color: #21312c;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.panel-header span {
+  color: #7b8884;
+
+  font-size: 13px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+thead {
+  background: #eff6f3;
+}
+
+th {
+  padding: 14px 18px;
+
+  text-align: left;
+
+  color: #536c65;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  border-bottom: 1px solid #dce8e4;
+}
+
+td {
+  padding: 14px 18px;
+
+  color: #354540;
+
+  font-size: 13px;
+
+  border-bottom: 1px solid #edf1ef;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f8fbfa;
+}
+
+/* =========================
+   USER CELL
+========================= */
+
+.user-cell {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+.avatar {
+  flex-shrink: 0;
+
+  width: 37px;
+  height: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #008765;
+  color: white;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+}
+
+.user-fullname {
+  color: #24352f;
+
+  font-weight: 600;
+}
+
+.user-id {
+  margin-top: 3px;
+
+  color: #8a9692;
+
+  font-size: 11px;
+}
+
+/* =========================
+   ROLE
+========================= */
+
+.role {
+  display: inline-block;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+
+  background: #eef2f1;
+  color: #56635f;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.role-admin {
+  background: #dff3eb;
+  color: #087355;
+}
+
+/* =========================
+   ACCOUNT STATUS
+========================= */
+
+.account-status {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.account-status.active {
+  background: #dff3eb;
+  color: #087355;
+}
+
+.account-status.inactive {
+  background: #fbe4e4;
+  color: #a83c3c;
+}
+
+/* =========================
+   ACTION BUTTON
+========================= */
+
+.actions-cell {
+  text-align: right;
+}
+
+.status-button {
+  min-width: 92px;
+
+  padding: 7px 12px;
+
+  border: 1px solid #9dc9bb;
+  border-radius: 6px;
+
+  background: white;
+  color: #00785a;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.status-button:hover {
+  background: #eaf6f2;
+  border-color: #73af9c;
+}
+
+.status-button.disable {
+  border-color: #e0b5b5;
+
+  color: #a83c3c;
+}
+
+.status-button.disable:hover {
+  background: #fdf0f0;
+
+  border-color: #d79292;
+}
+
+.status-button:disabled {
+  cursor: not-allowed;
+
+  opacity: 0.55;
+}
+
+/* =========================
+   STATES
+========================= */
+
+.loading {
+  padding: 25px 0;
+
+  color: #6c7975;
+
+  font-size: 14px;
+}
+
+.error-message {
+  margin-bottom: 20px;
+
+  padding: 12px 15px;
+
+  background: #fff1f1;
+
+  border: 1px solid #efc7c7;
+  border-radius: 7px;
+
+  color: #a54040;
+
+  font-size: 13px;
+}
+
+.empty {
+  padding: 38px;
+
+  text-align: center;
+
+  color: #86918d;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+
+  .page {
+    padding: 25px 20px;
+  }
+
+  th,
+  td {
+    padding: 12px 14px;
+  }
+}

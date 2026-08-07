@@ -13,7 +13,6 @@ import {
 } from 'rxjs';
 
 import { AuthService } from '../services/auth.service';
-
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);
@@ -31,6 +30,10 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const accessToken = authService.getAccessToken();
 
+  console.log('ACCESS TOKEN:', accessToken);
+  console.log('REQUEST URL:', req.url);
+  console.log('PUBLIC REQUEST:', isPublicAuthRequest);
+
   const requestToSend =
     accessToken && !isPublicAuthRequest
       ? req.clone({
@@ -42,6 +45,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(requestToSend).pipe(
     catchError((error: HttpErrorResponse) => {
+      console.error('HTTP request failed');
+      console.error('URL:', req.url);
+      console.error('Status:', error.status);
+      console.error('Body:', error.error);
+
       const refreshToken = authService.getRefreshToken();
 
       if (
@@ -50,8 +58,25 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         refreshToken
       ) {
         return authService.refresh().pipe(
+
+          /*
+           * Ce catchError traite uniquement
+           * l’échec de la requête refresh.
+           */
+          catchError((refreshError: HttpErrorResponse) => {
+            console.error('Refresh token failed');
+            console.error('Status:', refreshError.status);
+            console.error('Body:', refreshError.error);
+
+            authService.clearTokens();
+            router.navigate(['/login']);
+
+            return throwError(() => refreshError);
+          }),
+
           switchMap((response) => {
             const newAccessToken = response.accessToken;
+
             const newRefreshToken =
               response.refreshToken ?? refreshToken;
 
@@ -60,7 +85,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
               router.navigate(['/login']);
 
               return throwError(
-                () => new Error('Access token absent après refresh')
+                () => new Error(
+                  'Access token absent après refresh'
+                )
               );
             }
 
@@ -74,15 +101,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
                 Authorization: `Bearer ${newAccessToken}`
               }
             });
-
             return next(retryRequest);
-          }),
-
-          catchError((refreshError: HttpErrorResponse) => {
-            authService.clearTokens();
-            router.navigate(['/login']);
-
-            return throwError(() => refreshError);
           })
         );
       }

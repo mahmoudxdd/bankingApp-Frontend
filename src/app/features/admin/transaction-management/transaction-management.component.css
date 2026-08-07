@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+
+  padding: 38px 45px;
+
+  background: #f3f7f5;
+
+  color: #202d29;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+  display: flex;
+  align-items: center;
+
+  gap: 22px;
+
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+
+  font-size: 27px;
+  font-weight: 650;
+
+  color: #182622;
+}
+
+.page-header p {
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #73807c;
+}
+
+/* Back */
+
+.back-button {
+  padding: 9px 13px;
+
+  border: 1px solid #bdd8cf;
+  border-radius: 6px;
+
+  background: white;
+
+  color: #00785a;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.back-button:hover {
+  background: #eaf5f1;
+  border-color: #91c1b2;
+}
+
+/* =========================
+   PANEL
+========================= */
+
+.transactions-panel {
+  background: white;
+
+  border: 1px solid #dce8e4;
+  border-radius: 10px;
+
+  box-shadow: 0 4px 15px rgba(18, 57, 45, 0.05);
+
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 20px 22px;
+
+  border-bottom: 1px solid #e3ece9;
+}
+
+.panel-header h2 {
+  margin: 0 0 5px;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #21312c;
+}
+
+.panel-header span {
+  color: #7b8884;
+
+  font-size: 13px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+thead {
+  background: #eff6f3;
+}
+
+th {
+  padding: 14px 20px;
+
+  text-align: left;
+
+  color: #536c65;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  border-bottom: 1px solid #dce8e4;
+}
+
+td {
+  padding: 16px 20px;
+
+  color: #34443f;
+
+  font-size: 13px;
+
+  border-bottom: 1px solid #edf1ef;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f8fbfa;
+}
+
+.reference {
+  color: #60716c;
+  font-weight: 500;
+}
+
+.amount {
+  color: #203c33;
+  font-weight: 600;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+  display: inline-block;
+
+  min-width: 78px;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-completed {
+  background: #dff3eb;
+  color: #087355;
+}
+
+.status-pending {
+  background: #fff3d7;
+  color: #956d00;
+}
+
+.status-failed {
+  background: #fde5e5;
+  color: #aa3838;
+}
+
+.status-flagged {
+  background: #fceadb;
+  color: #a65d1d;
+}
+
+/* =========================
+   STATES
+========================= */
+
+.loading {
+  margin-top: 20px;
+
+  color: #6c7975;
+
+  font-size: 14px;
+}
+
+.error-message {
+  margin-bottom: 20px;
+
+  padding: 12px 15px;
+
+  background: #fff1f1;
+
+  border: 1px solid #efc7c7;
+  border-radius: 7px;
+
+  color: #a54040;
+
+  font-size: 13px;
+}
+
+.empty {
+  padding: 38px;
+
+  text-align: center;
+
+  color: #86918d;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+  .page {
+    padding: 25px 20px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  th,
+  td {
+    padding: 12px 14px;
+  }
+}

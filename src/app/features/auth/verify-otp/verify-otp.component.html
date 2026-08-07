@@ -1,60 +1,77 @@
 <div class="auth-container">
+
   <div class="auth-card">
 
     <div class="auth-header">
-  <div class="otp-icon">✉️</div>
 
-  <h1>AMEN BANK</h1>
-  <p>Vérification de votre compte</p>
+      <h1>
+        AMEN BANK
+      </h1>
 
-  <span class="subtitle">
-    Saisissez le code à 6 chiffres envoyé à votre adresse email
-  </span>
-</div>
+      <p>
+        Vérification de votre connexion
+      </p>
+
+    </div>
+
 
     <div class="auth-body">
 
-      <div *ngIf="errorMessage" class="error-message">
+      <div
+        *ngIf="errorMessage"
+        class="error-message">
+
         {{ errorMessage }}
+
       </div>
 
+
       <div class="form-group">
-  <label for="otp">Code de vérification</label>
 
-  <input
-    id="otp"
-    type="text"
-    [(ngModel)]="otp"
-    maxlength="6"
-    inputmode="numeric"
-    placeholder="••••••"
-    class="form-control otp-input"
-  />
+        <label for="otp">
+          Code de vérification
+        </label>
 
-  <div class="otp-help">
-    Entrez le code que vous avez reçu par email.
-  </div>
-</div>
+        <input
+          id="otp"
+          type="text"
+          [(ngModel)]="otp"
+          maxlength="6"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          placeholder="••••••"
+          class="form-control otp-input"
+        />
+
+      </div>
+
 
       <button
         class="btn-primary"
+        type="button"
         (click)="onVerify()"
         [disabled]="loading || otp.length !== 6">
 
         {{ loading ? 'Vérification...' : 'Valider le code' }}
+
       </button>
 
-      <p class="auth-link">
-        Vous n'avez pas reçu le code ?
-      </p>
 
       <p class="auth-link">
+        Saisissez le code à 6 chiffres envoyé pour confirmer votre connexion.
+      </p>
+
+
+      <p class="auth-link back-link">
+
         <a routerLink="/login">
           ← Retour à la connexion
         </a>
+
       </p>
 
     </div>
 
   </div>
+
 </div>

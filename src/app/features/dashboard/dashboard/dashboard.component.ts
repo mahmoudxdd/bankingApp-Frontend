@@ -25,6 +25,7 @@ export class DashboardComponent implements OnInit {
     private accountService: AccountService,
     private authService: AuthService,
     private router: Router
+    
   ) {}
 
   ngOnInit(): void {
@@ -117,5 +118,26 @@ export class DashboardComponent implements OnInit {
   }
   viewTransactions(accountId: number): void {
   this.router.navigate(['/transactions', accountId]);
+}
+goToTransfer(sourceAccountNumber?: string): void {
+  if (sourceAccountNumber) {
+    this.router.navigate(['/transfer'], {
+      queryParams: {
+        source: sourceAccountNumber
+      }
+    });
+    return;
+  }
+
+  this.router.navigate(['/transfer']);
+}
+
+goToFirstAccountTransactions(): void {
+  if (this.accounts.length === 0) {
+    this.error = 'Aucun compte disponible';
+    return;
+  }
+
+  this.viewTransactions(this.accounts[0].idAccount);
 }
 }

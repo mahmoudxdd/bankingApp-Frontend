@@ -40,7 +40,6 @@ export class VerifyOtpComponent {
 
     this.authService.verifyOtp(email, this.otp).subscribe({
       next: (response) => {
-        console.log('OTP response:', response);
 
         this.authService.setTokens(
           response.accessToken,
@@ -49,12 +48,16 @@ export class VerifyOtpComponent {
 
         this.authService.getCurrentUser().subscribe({
           next: (user) => {
-            console.log('Current user:', user);
 
             this.authService.setUser(user);
 
             this.loading = false;
-            this.router.navigate(['/dashboard']);
+
+            if (user.role === 'ADMIN') {
+              this.router.navigate(['/admin']);
+            } else {
+              this.router.navigate(['/dashboard']);
+            }
           },
 
           error: (error) => {

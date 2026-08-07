@@ -1,0 +1,460 @@
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>AMEN BANK</h2>
+      <p>Espace client</p>
+    </div>
+
+    <nav class="menu">
+
+      <a (click)="goBack()">
+        Tableau de bord
+      </a>
+
+      <a class="active">
+        Virements
+      </a>
+
+      <a>
+        Transactions
+      </a>
+
+      <a>
+        Cartes bancaires
+      </a>
+
+      <a>
+        Paramètres
+      </a>
+
+    </nav>
+
+  </aside>
+
+
+  <main class="main-content">
+
+    <header class="top-bar">
+
+      <div class="header-text">
+
+        <span class="eyebrow">
+          Espace client
+        </span>
+
+        <h1>
+          Effectuer un virement
+        </h1>
+
+        <p>
+          Transférez de l’argent entre vos comptes en toute sécurité.
+        </p>
+
+      </div>
+
+      <button
+        class="back-btn"
+        type="button"
+        (click)="goBack()">
+        Retour
+      </button>
+
+    </header>
+
+
+    <!-- ÉTAPE 1 -->
+
+    <section
+      class="transfer-card"
+      *ngIf="step === 'form'">
+
+      <div class="step-indicator">
+
+        <div class="step active">
+          1
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+          2
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+          3
+        </div>
+
+      </div>
+
+
+      <div class="step-title">
+
+        <h2>
+          Informations du virement
+        </h2>
+
+        <p>
+          Sélectionnez le compte source, le bénéficiaire et le montant.
+        </p>
+
+      </div>
+
+
+      <div
+        *ngIf="error"
+        class="error-message">
+
+        {{ error }}
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="sourceAccount">
+          Compte source
+        </label>
+
+        <select
+          id="sourceAccount"
+          [(ngModel)]="sourceAccountNumber"
+          class="form-control">
+
+          <option
+            *ngFor="let account of myAccounts"
+            [value]="account.accountNumber">
+
+            {{ account.type }}
+            — {{ account.accountNumber }}
+            — {{ account.balance | number:'1.3-3' }} TND
+
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="destinationAccount">
+          Compte bénéficiaire
+        </label>
+
+        <input
+          id="destinationAccount"
+          type="text"
+          [(ngModel)]="destinationAccountNumber"
+          placeholder="ACC-XXXXXXXX"
+          class="form-control"
+        />
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="amount">
+          Montant
+        </label>
+
+        <div class="amount-field">
+
+          <input
+            id="amount"
+            type="number"
+            [(ngModel)]="amount"
+            placeholder="0.000"
+            min="0.001"
+            step="0.001"
+            class="form-control"
+          />
+
+          <span>
+            TND
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <button
+        class="btn-primary"
+        type="button"
+        (click)="initiateTransfer()"
+        [disabled]="loading">
+
+        {{
+          loading
+            ? 'Envoi du code...'
+            : 'Continuer'
+        }}
+
+      </button>
+
+    </section>
+
+
+    <!-- ÉTAPE 2 -->
+
+    <section
+      class="transfer-card"
+      *ngIf="step === 'otp'">
+
+      <div class="step-indicator">
+
+        <div class="step done">
+          ✓
+        </div>
+
+        <div class="step-line active"></div>
+
+        <div class="step active">
+          2
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+          3
+        </div>
+
+      </div>
+
+
+      <div class="step-title">
+
+        <h2>
+          Confirmation du virement
+        </h2>
+
+        <p>
+          Saisissez le code reçu par email pour confirmer l’opération.
+        </p>
+
+      </div>
+
+
+      <div class="security-notice">
+
+        <div>
+
+          <strong>
+            Vérification de sécurité
+          </strong>
+
+          <p>
+            Un code de confirmation à usage unique a été envoyé
+            à votre adresse email.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="transfer-summary">
+
+        <div class="summary-row">
+          <span>Compte source</span>
+          <strong>{{ sourceAccountNumber }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Compte bénéficiaire</span>
+          <strong>{{ destinationAccountNumber }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Montant</span>
+          <strong>
+            {{ amount | number:'1.3-3' }} TND
+          </strong>
+        </div>
+
+      </div>
+
+
+      <div
+        *ngIf="error"
+        class="error-message">
+
+        {{ error }}
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="otp">
+          Code de confirmation
+        </label>
+
+        <input
+          id="otp"
+          type="text"
+          [(ngModel)]="otp"
+          placeholder="000000"
+          maxlength="6"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          class="form-control otp-input"
+        />
+
+      </div>
+
+
+      <div class="btn-group">
+
+        <button
+          class="btn-secondary"
+          type="button"
+          (click)="step = 'form'"
+          [disabled]="loading">
+
+          Retour
+
+        </button>
+
+
+        <button
+          class="btn-primary"
+          type="button"
+          (click)="confirmTransfer()"
+          [disabled]="loading">
+
+          {{
+            loading
+              ? 'Confirmation...'
+              : 'Confirmer le virement'
+          }}
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ÉTAPE 3 -->
+
+    <section
+      class="transfer-card success-card"
+      *ngIf="step === 'success'">
+
+      <div class="step-indicator">
+
+        <div class="step done">
+          ✓
+        </div>
+
+        <div class="step-line active"></div>
+
+        <div class="step done">
+          ✓
+        </div>
+
+        <div class="step-line active"></div>
+
+        <div class="step done">
+          ✓
+        </div>
+
+      </div>
+
+
+      <div
+        class="success-icon"
+        [class.flagged]="successStatus === 'FLAGGED'">
+
+        {{ successStatus === 'FLAGGED' ? '!' : '✓' }}
+
+      </div>
+
+
+      <h2
+        [class.flagged-text]="successStatus === 'FLAGGED'">
+
+        {{
+          successStatus === 'FLAGGED'
+            ? 'Virement signalé'
+            : 'Virement effectué'
+        }}
+
+      </h2>
+
+
+      <p class="success-message">
+
+        {{ successMessage }}
+
+      </p>
+
+
+      <div class="transfer-summary">
+
+        <div class="summary-row">
+          <span>Compte source</span>
+          <strong>{{ sourceAccountNumber }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Compte bénéficiaire</span>
+          <strong>{{ destinationAccountNumber }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Montant transféré</span>
+          <strong>
+            {{ amount | number:'1.3-3' }} TND
+          </strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Statut</span>
+
+          <strong
+            class="status-success"
+            [class.status-flagged]="successStatus === 'FLAGGED'">
+
+            {{ successStatus }}
+
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="btn-group">
+
+        <button
+          class="btn-secondary"
+          type="button"
+          (click)="goBack()">
+
+          Tableau de bord
+
+        </button>
+
+        <button
+          class="btn-primary"
+          type="button"
+          (click)="newTransfer()">
+
+          Nouveau virement
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

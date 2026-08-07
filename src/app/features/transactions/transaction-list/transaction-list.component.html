@@ -1,98 +1,145 @@
-<div class="transactions-container">
+<div class="dashboard-layout">
+
   <aside class="sidebar">
+
     <div class="logo">
       <h2>AMEN BANK</h2>
-      <p>Espace Digital Banking</p>
+      <p>Espace client</p>
     </div>
 
     <nav class="menu">
+
       <a (click)="goBack()">
-        <span>🏠</span>
         Tableau de bord
       </a>
 
       <a>
-        <span>💸</span>
         Virements
       </a>
 
       <a class="active">
-        <span>📄</span>
         Transactions
       </a>
 
       <a>
-        <span>💳</span>
         Cartes bancaires
       </a>
 
       <a>
-        <span>⚙️</span>
         Paramètres
       </a>
+
     </nav>
+
   </aside>
 
-  <main class="content">
+
+  <main class="main-content">
 
     <header class="top-bar">
+
       <div class="top-bar-title">
-        <span class="eyebrow">Espace client</span>
-        <h1>Historique des transactions</h1>
-        <p>Consultez les opérations associées à votre compte bancaire.</p>
+
+        <span class="eyebrow">
+          Espace client
+        </span>
+
+        <h1>
+          Historique des transactions
+        </h1>
+
+        <p>
+          Consultez les opérations associées à votre compte bancaire.
+        </p>
+
       </div>
 
       <button
         class="back-btn"
         type="button"
-        (click)="goBack()"
-      >
-        ← 
+        (click)="goBack()">
+        Retour
       </button>
+
     </header>
 
-    <div *ngIf="loading" class="loading">
+
+    <div
+      *ngIf="loading"
+      class="loading">
+
       Chargement des transactions...
+
     </div>
 
-    <div *ngIf="error" class="error-message">
+
+    <div
+      *ngIf="error"
+      class="error-message">
+
       {{ error }}
+
     </div>
+
 
     <section
       class="transactions-section"
-      *ngIf="!loading && !error"
-    >
+      *ngIf="!loading && !error">
 
       <div class="section-header">
-        <h2>Mes transactions</h2>
-        <p>Historique détaillé des mouvements du compte sélectionné.</p>
+
+        <div>
+
+          <h2>
+            Mes transactions
+          </h2>
+
+          <p>
+            Historique détaillé des mouvements du compte sélectionné.
+          </p>
+
+        </div>
+
       </div>
+
 
       <div
         *ngIf="transactions.length === 0"
-        class="empty-state"
-      >
-        <p>Aucune transaction trouvée.</p>
-        <span>Les opérations de ce compte apparaîtront ici.</span>
+        class="empty-state">
+
+        <p>
+          Aucune transaction trouvée.
+        </p>
+
+        <span>
+          Les opérations de ce compte apparaîtront ici.
+        </span>
+
       </div>
+
 
       <div
         class="table-card"
-        *ngIf="transactions.length > 0"
-      >
+        *ngIf="transactions.length > 0">
+
         <table class="transactions-table">
+
           <thead>
+
             <tr>
-              <th>N° Transaction</th>
+              <th>Référence</th>
               <th>Montant</th>
               <th>Statut</th>
               <th>Date</th>
             </tr>
+
           </thead>
 
+
           <tbody>
+
             <tr *ngFor="let tx of transactions">
+
               <td class="transaction-id">
                 #{{ tx.idTransaction }}
               </td>
@@ -102,22 +149,31 @@
               </td>
 
               <td>
+
                 <span
-                  [class]="'status-badge ' + getStatusClass(tx.status)"
-                >
+                  class="status-badge"
+                  [ngClass]="getStatusClass(tx.status)">
+
                   {{ getStatusLabel(tx.status) }}
+
                 </span>
+
               </td>
 
               <td>
                 {{ tx.createAt | date:'dd/MM/yyyy HH:mm' }}
               </td>
+
             </tr>
+
           </tbody>
+
         </table>
+
       </div>
 
     </section>
 
   </main>
+
 </div>

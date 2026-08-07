@@ -1,0 +1,523 @@
+* {
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* =========================
+   GLOBAL LAYOUT
+========================= */
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f7f5;
+  color: #1f2926;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  padding: 30px 18px 22px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #007f5f;
+  color: white;
+
+  box-shadow: 3px 0 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo / Brand */
+
+.brand {
+  padding: 0 12px 28px;
+  margin-bottom: 22px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.brand-subtitle {
+  margin-top: 5px;
+
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Navigation */
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  display: block;
+
+  padding: 12px 14px;
+
+  border-radius: 7px;
+
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: white;
+}
+
+.nav-item.active {
+  background: white;
+  color: #007f5f;
+  font-weight: 600;
+}
+
+/* Logout */
+
+.sidebar-footer {
+  margin-top: auto;
+}
+
+.logout-button {
+  width: 100%;
+
+  padding: 11px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 7px;
+
+  background: transparent;
+  color: white;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+  flex: 1;
+
+  padding: 38px 42px;
+
+  overflow-x: hidden;
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: 27px;
+  font-weight: 650;
+
+  color: #182622;
+}
+
+.page-header p {
+  margin: 7px 0 0;
+
+  font-size: 14px;
+  color: #6c7975;
+}
+
+.admin-label {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 7px 12px;
+
+  border: 1px solid #b9d8ce;
+  border-radius: 20px;
+
+  background: #e8f4f0;
+  color: #007456;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  position: relative;
+
+  padding: 22px 22px 20px;
+
+  background: white;
+
+  border: 1px solid #dde8e4;
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(18, 57, 45, 0.05);
+}
+
+.summary-item::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: #008765;
+
+  border-radius: 10px 10px 0 0;
+}
+
+.summary-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 13px;
+  color: #74817d;
+}
+
+.summary-item strong {
+  display: block;
+
+  font-size: 29px;
+  font-weight: 650;
+
+  color: #1c302a;
+}
+
+/* =========================
+   PANEL
+========================= */
+
+.panel,
+.actions {
+  margin-bottom: 24px;
+
+  background: white;
+
+  border: 1px solid #dde8e4;
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(18, 57, 45, 0.05);
+
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 22px;
+
+  border-bottom: 1px solid #e4ece9;
+}
+
+.panel-header h2,
+.actions h2 {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  color: #21312c;
+}
+
+.panel-header p {
+  margin: 5px 0 0;
+
+  color: #7c8784;
+  font-size: 13px;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f1f7f5;
+}
+
+th {
+  padding: 13px 20px;
+
+  text-align: left;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  color: #557069;
+
+  border-bottom: 1px solid #dce8e4;
+}
+
+td {
+  padding: 15px 20px;
+
+  font-size: 13px;
+
+  color: #34433f;
+
+  border-bottom: 1px solid #edf1ef;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f8fbfa;
+}
+
+.amount {
+  font-weight: 600;
+  color: #243b34;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-completed {
+  background: #e1f4ec;
+  color: #087756;
+}
+
+.status-pending {
+  background: #fff4d8;
+  color: #946c00;
+}
+
+.status-failed {
+  background: #fde6e6;
+  color: #b33a3a;
+}
+
+.status-flagged {
+  background: #fcebdd;
+  color: #a65d1d;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.secondary-button {
+  padding: 9px 14px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #008765;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.secondary-button:hover {
+  background: #006f53;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.actions {
+  padding: 21px 22px;
+}
+
+.action-links {
+  display: flex;
+  gap: 10px;
+
+  margin-top: 17px;
+}
+
+.action-links button {
+  padding: 10px 15px;
+
+  border: 1px solid #bad9cf;
+  border-radius: 6px;
+
+  background: #f3faf7;
+  color: #007557;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.action-links button:hover {
+  background: #e5f4ef;
+  border-color: #8fc3b2;
+}
+
+/* =========================
+   STATES
+========================= */
+
+.loading {
+  padding: 25px 0;
+
+  font-size: 14px;
+  color: #64716d;
+}
+
+.error-message {
+  margin-bottom: 20px;
+
+  padding: 12px 15px;
+
+  background: #fff1f1;
+  border: 1px solid #edc7c7;
+  border-radius: 7px;
+
+  color: #a43d3d;
+
+  font-size: 13px;
+}
+
+.empty {
+  padding: 35px;
+
+  text-align: center;
+
+  color: #88938f;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1050px) {
+
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-content {
+    padding: 28px 24px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .admin-layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+  }
+}

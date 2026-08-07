@@ -1,0 +1,185 @@
+<div class="page">
+
+  <header class="page-header">
+
+    <div>
+      <button
+        class="back-button"
+        (click)="router.navigate(['/admin'])">
+        ← Tableau de bord
+      </button>
+
+      <h1>Gestion des utilisateurs</h1>
+
+      <p>
+        Consultez les comptes clients et gérez leur accès.
+      </p>
+    </div>
+
+  </header>
+
+
+  <div
+    *ngIf="loading"
+    class="loading">
+    Chargement des utilisateurs...
+  </div>
+
+
+  <div
+    *ngIf="error"
+    class="error-message">
+    {{ error }}
+  </div>
+
+
+  <section
+    class="users-panel"
+    *ngIf="!loading">
+
+    <div class="panel-header">
+
+      <div>
+        <h2>Utilisateurs</h2>
+
+        <span>
+          {{ users.length }} compte(s)
+        </span>
+      </div>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Utilisateur</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Date d'inscription</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr *ngFor="let user of users">
+
+            <td>
+
+              <div class="user-cell">
+
+                <div class="avatar">
+                  {{ user.firstname.charAt(0) }}
+                  {{ user.lastname.charAt(0) }}
+                </div>
+
+                <div>
+                  <div class="user-fullname">
+                    {{ user.firstname }} {{ user.lastname }}
+                  </div>
+
+                  <div class="user-id">
+                    ID {{ user.id }}
+                  </div>
+                </div>
+
+              </div>
+
+            </td>
+
+
+            <td>
+              {{ user.email }}
+            </td>
+
+
+            <td>
+
+              <span
+                class="role"
+                [class.role-admin]="user.role === 'ADMIN'">
+
+                {{ user.role === 'ADMIN' ? 'Administrateur' : 'Client' }}
+
+              </span>
+
+            </td>
+
+
+            <td>
+              {{ user.createAt | date:'dd/MM/yyyy' }}
+            </td>
+
+
+            <td>
+
+              <span
+                class="account-status"
+                [class.active]="user.active"
+                [class.inactive]="!user.active">
+
+                {{ user.active ? 'Actif' : 'Désactivé' }}
+
+              </span>
+
+            </td>
+
+
+            <td class="actions-cell">
+
+              <button
+                class="status-button"
+                [class.disable]="user.active"
+                (click)="toggleStatus(user)"
+                [disabled]="togglingId === user.id">
+
+                <ng-container *ngIf="togglingId !== user.id">
+
+                  {{
+                    user.active
+                      ? 'Désactiver'
+                      : 'Activer'
+                  }}
+
+                </ng-container>
+
+                <ng-container *ngIf="togglingId === user.id">
+                  Traitement...
+                </ng-container>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+
+          <tr *ngIf="users.length === 0">
+
+            <td
+              colspan="6"
+              class="empty">
+
+              Aucun utilisateur trouvé.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>

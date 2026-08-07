@@ -1,0 +1,109 @@
+<div class="page">
+
+  <header class="page-header">
+
+    <button
+      class="back-button"
+      (click)="router.navigate(['/admin'])">
+      ← Tableau de bord
+    </button>
+
+    <div>
+      <h1>Transactions</h1>
+      <p>
+        Consultez l'ensemble des transactions enregistrées.
+      </p>
+    </div>
+
+  </header>
+
+  <div
+    *ngIf="loading"
+    class="loading">
+    Chargement des transactions...
+  </div>
+
+  <div
+    *ngIf="error"
+    class="error-message">
+    {{ error }}
+  </div>
+
+  <section
+    class="transactions-panel"
+    *ngIf="!loading">
+
+    <div class="panel-header">
+
+      <div>
+        <h2>Historique des transactions</h2>
+
+        <span>
+          {{ transactions.length }} transaction(s)
+        </span>
+      </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Référence</th>
+            <th>Montant</th>
+            <th>Statut</th>
+            <th>Date</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let tx of transactions">
+
+            <td class="reference">
+              #{{ tx.idTransaction }}
+            </td>
+
+            <td class="amount">
+              {{ tx.amount | number:'1.3-3' }} TND
+            </td>
+
+            <td>
+
+              <span
+                class="status"
+                [ngClass]="getStatusClass(tx.status)">
+                {{ tx.status }}
+              </span>
+
+            </td>
+
+            <td>
+              {{ tx.createAt | date:'dd/MM/yyyy HH:mm' }}
+            </td>
+
+          </tr>
+
+          <tr *ngIf="transactions.length === 0">
+
+            <td
+              colspan="4"
+              class="empty">
+              Aucune transaction trouvée.
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>
